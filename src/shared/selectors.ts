@@ -4,6 +4,8 @@ export const SELECTORS = {
   rowsCheckboxes: 'input[class="listViewEntriesCheckBox"] ',
   partnerRowData: (index: string) =>
     `tr[class*="highlightBackgroundColor"] td[class="listViewEntryValue noWrap medium"]:nth-child(${index})`,
+  partnerRowDataCompanyName: (companyName: string) =>
+    `//td[@class='listViewEntryValue noWrap medium']/a[text()='${companyName}']`,
   contactPersonFirstName: 'td[data-field-name="firstname"]',
   contactPersonLastName: 'td[data-field-name="lastname"]',
   contactPersonEmail: 'td[data-field-name="email"]',

@@ -13,7 +13,18 @@ import {
 } from '@matterway/sdk/lib/UIv2';
 import {t} from 'i18next';
 import {PartnerData, ServiceFormResult} from 'shared/types';
+import {isInvalidNumber} from 'shared/utils';
 const {LinkCallout} = getContentComponentsProxy<typeof import('components')>();
+
+const validateField = (
+  state: Record<string, unknown>,
+  key: string,
+  min: number,
+  max: number,
+) => {
+  const val = parseFloat(state[key] as string);
+  return isInvalidNumber(val, min, max);
+};
 
 export async function verifyValuesUIStep(
   ctx: Context,
@@ -23,7 +34,7 @@ export async function verifyValuesUIStep(
 
   const {services} = partnerData;
 
-  const formInitailValues: {[key: string]: string} = {};
+  const formInitialValues: {[key: string]: string} = {};
 
   const form: any = await showUI(
     ctx,
@@ -35,17 +46,33 @@ export async function verifyValuesUIStep(
       group([
         <LinkCallout text={t('form.infoText')} linkText={t('form.linkText')} />,
         ...services.map((service, index) => {
+          const fieldName = `totalDays${index}`;
           return inputField({
             label: `Total Days ${service.description}`,
-            name: `totalDays${index}`,
+            name: fieldName,
             defaultValue: service.totalDays,
+            type: 'number',
+            invalid: async (state) => validateField(state, fieldName, 0, 365),
+            validationMessage: async (state) => {
+              return validateField(state, fieldName, 0, 365)
+                ? `Total days for ${service.description} must be between 0 and 365.`
+                : '';
+            },
           });
         }),
         ...services.map((service, index) => {
+          const fieldName = `discount${index}`;
           return inputField({
             label: `Discount ${service.description}`,
-            name: `discount${index}`,
+            name: fieldName,
             defaultValue: service.discount,
+            type: 'number',
+            invalid: async (state) => validateField(state, fieldName, 0, 100),
+            validationMessage: async (state) => {
+              return validateField(state, fieldName, 0, 100)
+                ? `Discount for ${service.description} must be between 0 and 100.`
+                : '';
+            },
           });
         }),
       ]),
@@ -54,7 +81,7 @@ export async function verifyValuesUIStep(
   );
   const data = form.state as ServiceFormResult['data'];
 
-  if (JSON.stringify(data) !== JSON.stringify(formInitailValues)) {
+  if (JSON.stringify(data) !== JSON.stringify(formInitialValues)) {
     // update partnerData with the new values
     partnerData.services = services.map((service, index) => {
       const totalDays = data[`totalDays${index}`];
