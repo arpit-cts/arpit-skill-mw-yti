@@ -4,7 +4,9 @@
     "es6": true,
     "jest": true
   },
-  "extends": ["standard", "plugin:@matterway/recommended"],
+  "extends": [
+    "standard"
+  ],
   "parser": "@typescript-eslint/parser",
   "globals": {
     "Atomics": "readonly",
@@ -16,17 +18,32 @@
     "sourceType": "module",
     "EXPERIMENTAL_useSourceOfProjectReferenceRedirect": true
   },
-  "plugins": ["@typescript-eslint", "@typescript-eslint/tslint", "prettier"],
-  "ignorePatterns": ["/**/_template.tsx", "/**/_template.ts"],
+  "plugins": [
+    "@typescript-eslint",
+    "@typescript-eslint/tslint",
+    "prettier"
+  ],
+  "ignorePatterns": [
+    "/**/_template.tsx",
+    "/**/_template.ts"
+  ],
   "rules": {
     "indent": "off",
-    "semi": ["error", "always"],
+    "semi": [
+      "error",
+      "always"
+    ],
     "require-jsdoc": 0,
     "prettier/prettier": "error",
     "object-curly-spacing": 0,
-    "comma-dangle": ["error", "always-multiline"],
+    "comma-dangle": [
+      "error",
+      "always-multiline"
+    ],
     "no-dupe-class-members": "off",
-    "@typescript-eslint/no-dupe-class-members": ["error"],
+    "@typescript-eslint/no-dupe-class-members": [
+      "error"
+    ],
     "space-before-function-paren": "off",
     "@typescript-eslint/space-before-function-paren": [
       "error",
@@ -37,7 +54,9 @@
       }
     ],
     "func-call-spacing": "off",
-    "@typescript-eslint/func-call-spacing": ["error"],
+    "@typescript-eslint/func-call-spacing": [
+      "error"
+    ],
     "no-void": [
       "error",
       {
@@ -56,11 +75,16 @@
       }
     ],
     "no-redeclare": "off",
-    "@typescript-eslint/no-redeclare": ["error"],
+    "@typescript-eslint/no-redeclare": [
+      "error"
+    ],
     "brace-style": 0,
     "@typescript-eslint/brace-style": 0,
     "@typescript-eslint/await-thenable": "error",
-    "@typescript-eslint/comma-dangle": ["error", "always-multiline"],
+    "@typescript-eslint/comma-dangle": [
+      "error",
+      "always-multiline"
+    ],
     "@typescript-eslint/consistent-type-assertions": "error",
     "@typescript-eslint/consistent-type-definitions": "error",
     "@typescript-eslint/indent": 0,
@@ -102,8 +126,17 @@
     "@typescript-eslint/object-curly-spacing": 0,
     "@typescript-eslint/prefer-namespace-keyword": "error",
     "quotes": "off",
-    "@typescript-eslint/quotes": ["error", "single", {"avoidEscape": true}],
-    "@typescript-eslint/semi": ["error", "always"],
+    "@typescript-eslint/quotes": [
+      "error",
+      "single",
+      {
+        "avoidEscape": true
+      }
+    ],
+    "@typescript-eslint/semi": [
+      "error",
+      "always"
+    ],
     "@typescript-eslint/triple-slash-reference": [
       "error",
       {

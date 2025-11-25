@@ -16,5 +16,12 @@ export async function downloadFileStep(
     'application/pdf',
   );
   await downloadFile(ctx, sdkFile);
+  await ctx.page.evaluate((base64: string) => {
+    const byteCharacters = atob(base64);
+    const byteNumbers = Array.from(byteCharacters, (c) => c.charCodeAt(0));
+    const byteArray = new Uint8Array(byteNumbers);
+    const blob = new Blob([byteArray], {type: 'application/pdf'});
+    window.open(URL.createObjectURL(blob), '_blank');
+  }, base64File);
   console.log('step: downloadFileStep end');
 }
